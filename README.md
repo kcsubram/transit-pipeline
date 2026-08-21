@@ -15,6 +15,21 @@ Feed ingestion working. Postgres storage in progress.
 - GTFS-Realtime: https://passio3.com/ncstateuni/passioTransit/gtfs/realtime
   Note: Passio serves vehicle positions, trip updates, and alerts from a
   single endpoint rather than three separate ones.
+## Setup
+
+```bash
+git clone git@github.com:kcsubram/transit-pipeline.git
+cd transit-pipeline
+python -m venv .venv
+source .venv/Scripts/activate    # Windows (Git Bash)
+source .venv/bin/activate        # macOS/Linux
+pip install -r requirements.txt
+python main.py
+```
+
+Windows users need `tzdata` — it's in requirements.txt, but note that
+`zoneinfo` reads timezone data from the OS on Linux/macOS and from the
+`tzdata` package on Windows.
 
 ## Stack
 Python, PostgreSQL, dbt, Airflow, Docker
